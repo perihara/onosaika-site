@@ -573,7 +573,7 @@
   <div class="artist-inner">
     <h2 class="section-title">ARTIST<span class="jp">アーティスト</span></h2>
     <div class="artist-top">
-      <div class="artist-photo"><img src="images/artist-profile.jpg" alt="小野彩華"></div>
+      <div class="artist-photo"><img src="images/artist-profile.jpg" alt="小野彩華" loading="lazy" decoding="async"></div>
       <div>
         <div class="artist-name">小野　彩華</div>
         <div class="artist-name-en">Ono Saika</div>
@@ -842,7 +842,7 @@
   $('#media').innerHTML = MEDIA.map(([key, no, ym, subJa, subEn, file]) => {
     const m = MAGAZINES[key], [y, mo] = ym.split('/'), month = Number(mo);
     const img = `images/news/${file || `media-${m.slug}-${y}${mo}`}.jpg`;
-    const thumb = `<div class="news-thumb"><img src="${img}" alt="${m.ja} ${y}年${month}月号" onerror="this.style.display='none'">${span('ph-mark', m.thumb)}</div>`;
+    const thumb = `<div class="news-thumb"><img src="${img}" alt="${m.ja} ${y}年${month}月号" loading="lazy" decoding="async" onerror="this.style.display='none'">${span('ph-mark', m.thumb)}</div>`;
     return card(thumb, span('date', ym),
       span('desc ja-only', `${m.ja} No.${no} ${y}年${month}月号 掲載`),
       span('desc en-only', `Featured in ${m.en} No.${no} (${MONTHS[month - 1]} ${y})`),
@@ -912,7 +912,7 @@
 
   const grid = $('#worksGrid');
   grid.innerHTML = WORKS.map((w, i) =>
-    `<div class="work-tile" data-i="${i}" data-year="${w.year}"${w.wide ? ' data-wide' : ''}><img src="images/works/thumb-${w.id}.jpg" alt="${w.title}"${w.thumbPos ? ` style="object-position:${w.thumbPos}"` : ''}></div>`).join('');
+    `<div class="work-tile" data-i="${i}" data-year="${w.year}"${w.wide ? ' data-wide' : ''}><img src="images/works/thumb-${w.id}.jpg" alt="${w.title}" loading="lazy" decoding="async"${w.thumbPos ? ` style="object-position:${w.thumbPos}"` : ''}></div>`).join('');
   grid.addEventListener('click', e => {
     const tile = e.target.closest('.work-tile');
     if(tile) openModal(WORKS[tile.dataset.i]);
@@ -925,6 +925,10 @@
   };
   grid.addEventListener('pointerover', prefetch);
   grid.addEventListener('touchstart', prefetch, {passive:true});
+
+  // トップの表示が落ち着いたあとに、一覧の画像をこっそり先読み(WORKSを開いた時に、すぐ出るように)
+  const preloadThumbs = () => WORKS.forEach(w => { new Image().src = `images/works/thumb-${w.id}.jpg`; });
+  addEventListener('load', () => setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(preloadThumbs) : preloadThumbs()), 1500));
 
   $('#filters').addEventListener('click', e => {
     const btn = e.target.closest('.filter-btn');
