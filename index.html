@@ -252,7 +252,7 @@
     .works-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
     .works-inner{padding:72px 24px;}
     .filter-btn{padding:9px 6px;font-size:16px;}
-    .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:30px;}
+    .filters{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:30px;}
   }
 
   /* ---------- 作品モーダル ---------- */
@@ -542,6 +542,8 @@
       <button class="filter-btn" data-year="2024">2024</button>
       <button class="filter-btn" data-year="2023">2023</button>
       <button class="filter-btn" data-year="2022">2022</button>
+      <button class="filter-btn" data-year="2021">2021</button>
+      <button class="filter-btn" data-year="2020">2020</button>
       <button class="filter-btn" data-year="2019">2019</button>
       <button class="filter-btn" data-year="2018">2018</button>
     </div>
@@ -864,7 +866,7 @@
     return idx < 0 || idx >= PRICE_TABLE.length ? null : '¥' + PRICE_TABLE[idx][1].toLocaleString('en-US');
   }
 
-  // id: 画像名(thumb-〇〇.jpg / full-〇〇.jpg) / medium: 省略時 Oil on Panel / triptych: 三連画 / wide: 横長モーダル
+  // id: 画像名(thumb-〇〇.jpg / full-〇〇.jpg) / medium: 省略時 Oil on Panel / triptych: 三連画 / wide: 横長モーダル / thumbPos: 一覧の切り抜き位置(例 '72% top')
   // note・noteEn: 受賞名 / price: 省略=料金表から自動, '¥330,000'=その金額, 'SOLD'=売約済, 'PRIVATE'=個人蔵, 'ASK'=お問い合わせください
   const WORKS = [
     {id:'wa-dance', year:'2026', title:'「輪廻-dance-」', dim:'530 × 333 mm (M10)'},
@@ -885,9 +887,23 @@
     {id:'inori', year:'2024', title:'「祈り」', dim:'606 × 455 mm (P12)'},
     {id:'seijaku-no-oto', year:'2024', title:'「静寂の音」', dim:'455 × 333 mm (P8)', price:'SOLD'},
     {id:'shisen-no-sakini', year:'2024', title:'「視線の先に」', dim:'530 × 333 mm (M10)', price:'SOLD'},
+    {id:'natsu-no-hi', year:'2023', title:'「君を夏の日にたとえようか」', dim:'455 × 273 mm (M8)', price:'SOLD', thumbPos:'72% top'},
+    {id:'rabbit-hole', year:'2023', title:'「Rabbit hole」', dim:'652 × 530 mm (F15)', price:'SOLD'},
+    {id:'okashina-ochakai', year:'2023', title:'「おかしなお茶会」', dim:'530 × 455 mm (F10)', price:'SOLD'},
+    {id:'lime-bran', year:'2023', title:'「ライムブラン」', dim:'273 × 273 mm (S3)', price:'SOLD'},
+    {id:'blue-liqueur', year:'2023', title:'「ブルーリキュール」', dim:'273 × 273 mm (S3)', price:'SOLD'},
+    {id:'chocolat-noir', year:'2023', title:'「ショコラノアール」', dim:'273 × 273 mm (S3)', price:'SOLD'},
+    {id:'orange-noir', year:'2023', title:'「オランジュノアール」', dim:'273 × 273 mm (S3)', price:'SOLD'},
+    {id:'kingdom', year:'2023', title:'「Kingdom」', dim:'333 × 242 mm (F4)', price:'SOLD'},
     {id:'another', year:'2023', title:'「Another」', dim:'455 × 380 mm (F8)'},
     {id:'apricot', year:'2023', title:'「アプリコット」', dim:'273 × 273 mm (S3)', price:'SOLD'},
     {id:'olive', year:'2022', title:'「Olive」', dim:'530 × 455 mm (F10)', price:'SOLD'},
+    {id:'phototaxis', year:'2021', title:'「Phototaxis」', dim:'910 × 652 mm (P30)', price:'SOLD'},
+    {id:'bunkiten', year:'2021', title:'「分岐点 -Your choice-」', dim:'530 × 455 mm (F10)', price:'SOLD'},
+    {id:'annainin', year:'2020', title:'「案内人」', dim:'530 × 455 mm (F10)', price:'SOLD'},
+    {id:'sukui-hajiki', year:'2020', title:'「すくいはじき」', dim:'530 × 455 mm (F10)', price:'SOLD'},
+    {id:'flare-in-deep', year:'2019', title:'「深海のゆらめぎ -flare in deep-」', dim:'727 × 410 mm (M20)', price:'SOLD'},
+    {id:'undaily', year:'2019', title:'「undaily」', dim:'273 × 220 mm (F3)', price:'SOLD'},
     {id:'distance', year:'2019', title:'「distance」', dim:'530 × 455 mm (F10)', price:'SOLD'},
     {id:'fragaria-vesca', year:'2018', title:'「Fragaria vesca」', dim:'455 × 333 mm (P8)', price:'SOLD'},
     {id:'limbo-v2', year:'2018', title:'「LIMBO」', dim:'1620 × 2910 mm', triptych:true, wide:true, thumbCrop:true,
@@ -896,7 +912,7 @@
 
   const grid = $('#worksGrid');
   grid.innerHTML = WORKS.map((w, i) =>
-    `<div class="work-tile" data-i="${i}" data-year="${w.year}"${w.wide ? ' data-wide' : ''}><img src="images/works/thumb-${w.id}.jpg" alt="${w.title}"></div>`).join('');
+    `<div class="work-tile" data-i="${i}" data-year="${w.year}"${w.wide ? ' data-wide' : ''}><img src="images/works/thumb-${w.id}.jpg" alt="${w.title}"${w.thumbPos ? ` style="object-position:${w.thumbPos}"` : ''}></div>`).join('');
   grid.addEventListener('click', e => {
     const tile = e.target.closest('.work-tile');
     if(tile) openModal(WORKS[tile.dataset.i]);
